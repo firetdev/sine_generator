@@ -1,4 +1,5 @@
-renderer.cpp
-renderer
+output.cpp
+output
 a.out
 .DS_Store
+*.csv
