@@ -37,6 +37,26 @@ std::vector<double> triangle_samples(double freq, int samples = 44100, double sa
     return result;
 }
 
+std::vector<double> saw_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
+    std::vector<double> result;
+    result.reserve(samples);
+
+    const double phase_step = freq / sample_rate;
+    double phase = 0.0;
+
+    for (int i = 0; i < samples; i++) {
+        double value = (2.0 * phase) - 1.0;
+        result.push_back(value);
+
+        phase += phase_step;
+        if (phase >= 1.0) {
+            phase -= 1.0;
+        }
+    }
+
+    return result;
+}
+
 std::vector<double> square_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
     std::vector<double> result;
     result.reserve(samples);
