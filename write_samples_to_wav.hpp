@@ -6,7 +6,8 @@
 #include <cstdint>
 #include <algorithm>
 
-void write_samples_to_wav(const std::string& filename, const std::vector<double>& samples, double sample_rate = 44100.0) {
+inline bool write_samples_to_wav(const std::string& filename, const std::vector<double>& samples, double sample_rate = 44100.0) {
+    // Convert normalized samples into expected range (max and min value of signed 16-bit integer)
     std::vector<std::int16_t> int_samples;
     int_samples.reserve(samples.size());
 
@@ -16,9 +17,11 @@ void write_samples_to_wav(const std::string& filename, const std::vector<double>
         int_samples.push_back(result);
     }
 
+    // Open an output file in binary mode
     std::ofstream out(filename, std::ios::binary);
-    if (!out) return;
+    if (!out) return false;
 
+    // Math for values of WAV/RIFF header
     const std::uint16_t num_channels = 1;
     const std::uint16_t bits_per_sample = 16;
     const std::uint32_t sr = static_cast<std::uint32_t>(sample_rate);
@@ -29,6 +32,14 @@ void write_samples_to_wav(const std::string& filename, const std::vector<double>
     const std::uint16_t audio_format = 1;
     const std::uint32_t subchunk1_size = 16;
 
+    // Lambdaqs for writing to out on little-endian systems
+    // The pointer to the value (integer) to be written is cast to char*
+    // because write has signature write(char*, size)
+    // Char represents one byte (out of two in uint16_t or four in uint32_t), but char[1] etc
+    // will point to the next slot, and the next. The size parameter tells the function when to
+    // stop looking for bytes to write
+    // All this is necessary because we are writing in binary mode; any text must be converted to
+    // its binary representation, hence uintx_t
     auto write_u16 = [&out](std::uint16_t v) {
         out.write(reinterpret_cast<const char*>(&v), sizeof(v));
     };
@@ -36,6 +47,7 @@ void write_samples_to_wav(const std::string& filename, const std::vector<double>
         out.write(reinterpret_cast<const char*>(&v), sizeof(v));
     };
 
+    // Write boilerplate WAV/RIFF headers
     out.write("RIFF", 4);
     write_u32(chunk_size);
     out.write("WAVE", 4);
@@ -52,10 +64,13 @@ void write_samples_to_wav(const std::string& filename, const std::vector<double>
     out.write("data", 4);
     write_u32(subchunk2_size);
 
+    // Write actual samples
     if (!int_samples.empty()) {
         out.write(
             reinterpret_cast<const char*>(int_samples.data()),
             static_cast<std::streamsize>(int_samples.size() * sizeof(std::int16_t))
         );
     }
+
+    return true;
 }

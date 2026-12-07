@@ -4,7 +4,7 @@
 #include <cmath>
 #include <numbers>
 
-std::vector<double> sine_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
+inline std::vector<double> sine_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
     std::vector<double> result;
     result.reserve(samples);
 
@@ -19,7 +19,7 @@ std::vector<double> sine_samples(double freq, int samples = 44100, double sample
     return result;
 }
 
-std::vector<double> triangle_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
+inline std::vector<double> triangle_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
     std::vector<double> result;
     result.reserve(samples);
 
@@ -39,7 +39,7 @@ std::vector<double> triangle_samples(double freq, int samples = 44100, double sa
     return result;
 }
 
-std::vector<double> saw_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
+inline std::vector<double> saw_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
     std::vector<double> result;
     result.reserve(samples);
 
@@ -59,7 +59,7 @@ std::vector<double> saw_samples(double freq, int samples = 44100, double sample_
     return result;
 }
 
-std::vector<double> square_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
+inline std::vector<double> square_samples(double freq, int samples = 44100, double sample_rate = 44100.0) {
     std::vector<double> result;
     result.reserve(samples);
 
