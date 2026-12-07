@@ -32,14 +32,14 @@ inline bool write_samples_to_wav(const std::string& filename, const std::vector<
     const std::uint16_t audio_format = 1;
     const std::uint32_t subchunk1_size = 16;
 
-    // Lambdaqs for writing to out on little-endian systems
+    // Lambdas for writing to out on little-endian systems
     // The pointer to the value (integer) to be written is cast to char*
     // because write has signature write(char*, size)
     // Char represents one byte (out of two in uint16_t or four in uint32_t), but char[1] etc
     // will point to the next slot, and the next. The size parameter tells the function when to
     // stop looking for bytes to write
-    // All this is necessary because we are writing in binary mode; any text must be converted to
-    // its binary representation, hence uintx_t
+    // All this is necessary because we are writing in binary mode; this also means any text must
+    // be converted to its binary representation, hence uintx_t
     auto write_u16 = [&out](std::uint16_t v) {
         out.write(reinterpret_cast<const char*>(&v), sizeof(v));
     };
