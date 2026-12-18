@@ -21,7 +21,7 @@ inline bool write_samples_to_wav(const std::string& filename, const std::vector<
     std::ofstream out(filename, std::ios::binary);
     if (!out) return false;
 
-    // Math for values of WAV/RIFF header
+    // Math for values of WAV/RIFF headers
     const std::uint16_t num_channels = 1;
     const std::uint16_t bits_per_sample = 16;
     const std::uint32_t sr = static_cast<std::uint32_t>(sample_rate);
